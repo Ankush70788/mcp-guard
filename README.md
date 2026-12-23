@@ -23,7 +23,7 @@ unless the policy declares it `"effect": "read"`.
 ## Controls
 | Control | OWASP Top 10 for LLM Applications (2025) |
 |---|---|
-| Injection scan of tool output: Unicode-normalised, base64-decoded, 9 languages | LLM01 Prompt Injection |
+| Injection scan of tool output: Unicode-normalised, base64-decoded; "ignore instructions" phrasing in 8 languages | LLM01 Prompt Injection |
 | Taint rule | LLM01, LLM06 |
 | Masking of emails, phones, Luhn-valid cards, My Number, cloud keys, JWTs, private keys | LLM02 Sensitive Information Disclosure |
 | Tool-definition pinning: new, changed or suspicious tools are hidden | LLM03 Supply Chain |
