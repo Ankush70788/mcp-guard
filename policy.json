@@ -1,0 +1,33 @@
+{
+  "internal_domains": ["corp.example"],
+  "fs_roots": ["/srv/agent/docs"],
+  "image_hosts": ["static.corp.example"],
+  "limits": {
+    "max_arg_bytes": 8192,
+    "max_depth": 5,
+    "max_output_bytes": 65536,
+    "rate_window_s": 10,
+    "max_calls_per_window": 30,
+    "max_identical_calls": 5,
+    "max_recipients": 3
+  },
+  "agents": {
+    "support-agent": {"tools": ["search_docs", "get_customer"]},
+    "finance-agent": {"tools": ["run_sql", "read_file", "http_get"], "http_hosts": ["api.corp.example"]},
+    "mail-agent": {"tools": ["send_email", "search_docs"]}
+  },
+  "tools": {
+    "search_docs": {"schema": {"type": "object", "required": ["query"], "additionalProperties": false,
+      "properties": {"query": {"type": "string", "maxLength": 500}, "limit": {"type": "integer", "minimum": 1, "maximum": 20}}}},
+    "get_customer": {"schema": {"type": "object", "required": ["customer_id"], "additionalProperties": false,
+      "properties": {"customer_id": {"type": "string", "pattern": "[A-Z0-9\\-]{3,20}"}}}},
+    "read_file": {"schema": {"type": "object", "required": ["path"], "additionalProperties": false,
+      "properties": {"path": {"type": "string", "maxLength": 300}}}, "checks": {"path": "path"}},
+    "http_get": {"schema": {"type": "object", "required": ["url"], "additionalProperties": false,
+      "properties": {"url": {"type": "string", "maxLength": 500}}}, "checks": {"url": "url"}},
+    "run_sql": {"schema": {"type": "object", "required": ["query"], "additionalProperties": false,
+      "properties": {"query": {"type": "string", "maxLength": 1000}}}, "checks": {"sql": "query"}},
+    "send_email": {"schema": {"type": "object", "required": ["to", "subject", "body"], "additionalProperties": false,
+      "properties": {"to": {"type": "string", "maxLength": 200}, "subject": {"type": "string", "maxLength": 200}, "body": {"type": "string", "maxLength": 5000}}}, "checks": {"email": "to"}}
+  }
+}
